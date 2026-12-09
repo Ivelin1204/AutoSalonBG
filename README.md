@@ -1,6 +1,7 @@
 # Auto Salon BG
 
 Сайт на автокозметичен център **Auto Salon BG** — React + TypeScript, изграден с Vite.
+Плавният скрол с колелцето на мишката е с [Lenis](https://github.com/darkroomengineering/lenis) (`src/utils/smoothScroll.ts`).
 
 ## Стартиране
 
@@ -21,7 +22,7 @@ src/
 ├── main.tsx                  входна точка
 ├── App.tsx                   маршрути (Начало, За нас, Галерия, Запиши час, Контакти)
 ├── components/
-│   ├── layout/               Navbar, Footer, ScrollToTop
+│   ├── layout/               Navbar, TopBar, Footer, ScrollToTop, SmoothScroll
 │   ├── chat/                 ChatWidget (виртуален асистент)
 │   ├── ui/                   Reveal, FillButton, SectionHeading, PageHero, Field, MultiSelect
 │   ├── ServiceDetail.tsx     голяма секция за една процедура (снимка + информация)
@@ -42,7 +43,7 @@ src/
 │   ├── gallery.ts            снимки в галерията
 │   └── images.ts             фонови снимки на страниците
 ├── hooks/                    useInView (анимации при скрол), useCountUp (броене на числа), useForm (форми), useBooking
-├── utils/                    форматиране на цени, валидация на форми, chatBot (отговори на асистента)
+├── utils/                    форматиране на цени, валидация на форми, chatBot (отговори на асистента), smoothScroll (Lenis)
 ├── types/                    TypeScript типове
 └── styles/                   глобални стилове: токени (цветове, шрифтове), база, анимации, компоненти
 ```

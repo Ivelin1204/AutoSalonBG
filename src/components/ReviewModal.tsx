@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { SERVICES } from '../data/services';
 import { useForm } from '../hooks/useForm';
 import { cx } from '../utils/format';
+import { lockScroll } from '../utils/smoothScroll';
 import { validateReview, type ReviewValues } from '../utils/validation';
 import { Field } from './ui/Field';
 
@@ -23,12 +24,11 @@ export function ReviewModal({ onClose }: ReviewModalProps) {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
     document.addEventListener('keydown', onKeyDown);
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const unlockScroll = lockScroll();
     firstFieldRef.current?.focus();
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = prevOverflow;
+      unlockScroll();
     };
   }, [onClose]);
 
@@ -39,7 +39,7 @@ export function ReviewModal({ onClose }: ReviewModalProps) {
   const onValid = () => setIsSent(true);
 
   return (
-    <div className="modal" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="modal" data-lenis-prevent onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
         <button type="button" className="modal__close" onClick={onClose} aria-label="Затвори">
           ✕

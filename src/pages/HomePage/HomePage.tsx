@@ -6,6 +6,7 @@ import { ServiceDetail } from '../../components/ServiceDetail';
 import { useBooking } from '../../hooks/useBooking';
 import { IMAGES } from '../../data/images';
 import { SERVICES } from '../../data/services';
+import { scrollToElement } from '../../utils/smoothScroll';
 import './HomePage.css';
 
 export default function HomePage() {
@@ -30,7 +31,7 @@ export default function HomePage() {
         <button
           type="button"
           className="scroll-indicator"
-          onClick={() => servicesRef.current?.scrollIntoView({ behavior: 'smooth' })}
+          onClick={() => servicesRef.current && scrollToElement(servicesRef.current)}
           aria-label="Към услугите"
         >
           <span>Scroll</span>

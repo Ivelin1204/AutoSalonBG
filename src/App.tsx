@@ -3,6 +3,7 @@ import { ChatWidget } from './components/chat/ChatWidget';
 import { Footer } from './components/layout/Footer';
 import { Navbar } from './components/layout/Navbar';
 import { ScrollToTop } from './components/layout/ScrollToTop';
+import { SmoothScroll } from './components/layout/SmoothScroll';
 import AboutPage from './pages/AboutPage/AboutPage';
 import BookingPage from './pages/BookingPage/BookingPage';
 import ContactPage from './pages/ContactPage/ContactPage';
@@ -13,6 +14,7 @@ import HomePage from './pages/HomePage/HomePage';
 export default function App() {
   return (
     <HashRouter>
+      <SmoothScroll />
       <ScrollToTop />
       <Navbar />
       <Routes>
